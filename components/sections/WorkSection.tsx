@@ -7,7 +7,6 @@ import {
   useTransform,
   useScroll,
   type PanInfo,
-  AnimatePresence,
 } from "framer-motion";
 import { gsap } from "gsap";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -554,7 +553,6 @@ function StackDetail({ project, onClose }: { project: Project; onClose: () => vo
       key="detail"
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
       transition={{ duration: 0.18 }}
       className="mx-auto max-w-md"
     >
@@ -655,53 +653,48 @@ const WorkSection = ({ projects = placeholderProjects, isLoading = false }: Work
           </h2>
         </ScrollReveal>
 
-        <AnimatePresence mode="wait">
-          {!selectedId && (
-            <motion.div
-              key="bounce"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.18 }}
-            >
-              {isLoading ? (
-                /* Skeleton — prevents layout shift during SSR revalidate */
-                <div className="flex items-end justify-center gap-4 pb-10 min-h-[340px]" aria-hidden="true">
-                  {[...Array(5)].map((_, i) => (
-                    <Skeleton
-                      key={i}
-                      className="rounded-2xl"
-                      style={{
-                        width: 160,
-                        height: 220 + i * 8,
-                        opacity: 1 - Math.abs(i - 2) * 0.15,
-                      }}
-                    />
-                  ))}
+        {/* The two views swap directly. An exit animation here could stall after a
+            card had been swiped, leaving the section empty. */}
+        {selectedProject ? (
+          <StackDetail
+            key={selectedProject.id}
+            project={selectedProject}
+            onClose={() => setSelectedId(null)}
+          />
+        ) : (
+          <motion.div
+            key="bounce"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.18 }}
+          >
+            {isLoading ? (
+              /* Skeleton — prevents layout shift during SSR revalidate */
+              <div className="flex items-end justify-center gap-4 pb-10 min-h-[340px]" aria-hidden="true">
+                {[...Array(5)].map((_, i) => (
+                  <Skeleton
+                    key={i}
+                    className="rounded-2xl"
+                    style={{
+                      width: 160,
+                      height: 220 + i * 8,
+                      opacity: 1 - Math.abs(i - 2) * 0.15,
+                    }}
+                  />
+                ))}
+              </div>
+            ) : (
+              <>
+                <div className="sm:hidden">
+                  <MobileProjects projects={projects} onSelect={setSelectedId} />
                 </div>
-              ) : (
-                <>
-                  <div className="sm:hidden">
-                    <MobileProjects projects={projects} onSelect={setSelectedId} />
-                  </div>
-                  <div className="hidden sm:block">
-                    <BounceCards projects={projects} onSelect={setSelectedId} />
-                  </div>
-                </>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <AnimatePresence mode="wait">
-          {selectedProject && (
-            <StackDetail
-              key={selectedProject.id}
-              project={selectedProject}
-              onClose={() => setSelectedId(null)}
-            />
-          )}
-        </AnimatePresence>
+                <div className="hidden sm:block">
+                  <BounceCards projects={projects} onSelect={setSelectedId} />
+                </div>
+              </>
+            )}
+          </motion.div>
+        )}
       </div>
     </section>
   );
