@@ -653,38 +653,6 @@ function HangingSubmitCard({ onDone }: { onDone: () => void }) {
         <line x1={ancX} y1={ancY-3} x2={ancX} y2={ancY+3} stroke="#7a7a7a" strokeWidth="0.8" />
       </svg>
 
-      {/* ── iOS motion permission badge ───────────────────────── */}
-      <AnimatePresence>
-        {needsMotionPermission && (
-          <motion.button
-            key="motion-badge"
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            onClick={requestMotionPermission}
-            style={{
-              position: "absolute",
-              top: ancY + ropeL + 16,
-              left: "50%", transform: "translateX(-50%)",
-              zIndex: 40, cursor: "pointer",
-              background: "rgba(255,255,255,0.92)",
-              border: "1px solid var(--accent)",
-              borderRadius: 20,
-              padding: "5px 14px",
-              display: "flex", alignItems: "center", gap: 6,
-            }}
-          >
-            <span style={{ fontSize: 13 }}>📡</span>
-            <span style={{
-              fontSize: 9, fontWeight: 600, letterSpacing: "0.14em",
-              textTransform: "uppercase", color: "var(--accent)",
-            }}>
-              Enable motion
-            </span>
-          </motion.button>
-        )}
-      </AnimatePresence>
-
       {/* ── Drag surface ──────────────────────────────────────── */}
       <div
         ref={outerRef}
@@ -697,6 +665,8 @@ function HangingSubmitCard({ onDone }: { onDone: () => void }) {
         <div
           data-cursor-dark
           onPointerDown={onPointerDown}
+          // iOS only allows the motion prompt from a tap, so ask on the first tap of the card
+          onClick={() => { if (needsMotionPermission) requestMotionPermission(); }}
           style={{
             position: "absolute",
             left:  cardX - cardW / 2,

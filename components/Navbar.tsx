@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useTheme } from "next-themes";
+import { Moon, Sun } from "lucide-react";
 
 const NAV_LINKS = [
   { label: "Work",    href: "#work"    },
@@ -11,6 +13,11 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = mounted && resolvedTheme === "dark";
+
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -37,7 +44,8 @@ export default function Navbar() {
         >
           Nihil P
         </a>
-        <ul className="flex items-center gap-8 list-none m-0 p-0" role="list">
+        <div className="flex items-center gap-5 sm:gap-8">
+        <ul className="flex items-center gap-5 sm:gap-8 list-none m-0 p-0" role="list">
           {NAV_LINKS.map(({ label, href }) => (
             <li key={label}>
               <a
@@ -49,6 +57,15 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
+        <button
+          type="button"
+          onClick={() => setTheme(isDark ? "light" : "dark")}
+          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-secondary"
+        >
+          {mounted && (isDark ? <Sun size={16} /> : <Moon size={16} />)}
+        </button>
+        </div>
       </div>
     </motion.nav>
   );

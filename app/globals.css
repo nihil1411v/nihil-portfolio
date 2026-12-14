@@ -43,6 +43,45 @@
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 96%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 7%;
+
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 96%;
+
+    --muted: 0 0% 14%;
+    --muted-foreground: 240 1% 62%;
+
+    --accent: 240 1% 30%;
+    --accent-foreground: 0 0% 96%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 1% 20%;
+    --input: 240 1% 20%;
+    --ring: 0 0% 90%;
+
+    --sidebar-background: 0 0% 9%;
+    --sidebar-foreground: 240 5% 90%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 0 0% 9%;
+    --sidebar-accent: 240 4% 16%;
+    --sidebar-accent-foreground: 240 5% 96%;
+    --sidebar-border: 240 4% 18%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
 }
 
 @layer base {
@@ -58,9 +97,14 @@
   }
 
   html {
+    color-scheme: light;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
@@ -135,4 +179,31 @@
   background-color: rgba(0, 0, 0, 0.05) !important;
   border-color: rgba(0, 0, 0, 0.85) !important;
   box-shadow: 0 0 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* ─── Dark mode ──────────────────────────────────────────────────── */
+/* Line-art images are drawn on white; the #ink-art filter (see layout.tsx)
+   turns white into transparent and the ink into light strokes. */
+.dark img[src*="crow.jpg"],
+.dark img[src*="branch.jpg"],
+.dark img[src*="plant.jpg"],
+.dark img[src*="download.png"],
+.dark img[src*="figure.png"],
+.dark img[src*="f299e850a18f1836d885a16f7ece261f.jpg"],
+.dark img[src*="27bc219200c847c70504ec1273183674.jpg"],
+.dark #contact canvas {
+  filter: url(#ink-art);
+}
+
+.dark .custom-cursor {
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.12) !important;
+}
+
+.dark .custom-cursor[data-state="hover"],
+.dark .custom-cursor[data-state="project"] {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.18) !important;
 }

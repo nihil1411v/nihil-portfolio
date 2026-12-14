@@ -51,6 +51,8 @@ function buildParticles(w: number, h: number): Particle[] {
 }
 
 function getAccentColor(): string {
+  // The accent is too dark to read as dots on the dark background
+  if (document.documentElement.classList.contains("dark")) return "hsl(240,1%,42%)";
   try {
     const raw = getComputedStyle(document.documentElement)
       .getPropertyValue("--accent")
@@ -99,6 +101,13 @@ export default function Galaxy() {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
 
+    // Re-colour the dots when the theme toggles
+    const themeObserver = new MutationObserver(() => {
+      colorRef.current = getAccentColor();
+      if (isMobile) drawStatic();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
     function init() {
       const w = window.innerWidth;
       const h = window.innerHeight;
@@ -136,6 +145,7 @@ export default function Galaxy() {
         clearTimeout(resizeTimer);
         window.removeEventListener("resize", onResize);
         window.removeEventListener("scroll", onScroll);
+        themeObserver.disconnect();
       };
     }
 
@@ -213,6 +223,7 @@ export default function Galaxy() {
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("mouseleave", onMouseLeave);
+      themeObserver.disconnect();
     };
   }, []);
 
