@@ -40,8 +40,15 @@ export default function Navbar() {
         <a
           href="#"
           aria-label="Back to top"
-          className="text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-70"
+          className="flex items-center gap-3 text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-70"
         >
+          <img
+            src="/icon-192.png"
+            alt=""
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-full border border-border object-cover"
+          />
           Nihil P
         </a>
         <div className="flex items-center gap-5 sm:gap-8">

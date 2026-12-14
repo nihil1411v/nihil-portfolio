@@ -207,3 +207,8 @@
   border-color: rgba(255, 255, 255, 0.9) !important;
   box-shadow: 0 0 22px rgba(255, 255, 255, 0.18) !important;
 }
+
+/* The light brush-stroke texture behind the reviews is too bright on dark */
+.dark #reviews > div[style*="image_16_9"] {
+  display: none;
+}

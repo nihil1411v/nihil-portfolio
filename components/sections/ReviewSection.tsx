@@ -75,10 +75,10 @@ function FolderTab({
         style={{
           width: 148, height: 82,
           borderRadius: inverted ? "20px 20px 0 0" : "0 0 20px 20px",
-          background: inverted ? "hsl(0 0% 96%)" : "hsl(0 0% 93%)",
-          border: `1px solid ${inverted ? "hsl(240 1% 80%)" : "hsl(240 1% 83%)"}`,
-          borderBottom: inverted ? `1px solid hsl(240 1% 80%)` : "none",
-          borderTop:    inverted ? "none" : `1px solid hsl(240 1% 83%)`,
+          background: inverted ? "hsl(var(--secondary))" : "hsl(var(--muted))",
+          border: `1px solid ${inverted ? "hsl(var(--border))" : "hsl(var(--border))"}`,
+          borderBottom: inverted ? `1px solid hsl(var(--border))` : "none",
+          borderTop:    inverted ? "none" : `1px solid hsl(var(--border))`,
           boxShadow: inverted ? "0 -3px 12px rgba(0,0,0,0.06)" : "0 3px 12px rgba(0,0,0,0.06)",
           display: "flex", flexDirection: "column", alignItems: "center",
           justifyContent: inverted ? "flex-start" : "flex-end",
@@ -94,15 +94,15 @@ function FolderTab({
               : { top: 0, left: -5, right: -5, bottom: "auto" }),
             height: 10,
             borderRadius: inverted ? "0 0 6px 6px" : "6px 6px 0 0",
-            background: inverted ? "hsl(0 0% 86%)" : "hsl(0 0% 86%)",
-            border: `1px solid ${inverted ? "hsl(240 1% 78%)" : "hsl(240 1% 80%)"}`,
+            background: inverted ? "hsl(var(--border))" : "hsl(var(--border))",
+            border: `1px solid ${inverted ? "hsl(var(--border))" : "hsl(var(--border))"}`,
           }}
         />
         <span
           style={{
             fontSize: 9, fontWeight: 600, letterSpacing: "0.14em",
             textTransform: "uppercase",
-            color: inverted ? "hsl(240 1% 44%)" : "hsl(240 1% 44%)",
+            color: inverted ? "hsl(var(--muted-foreground))" : "hsl(var(--muted-foreground))",
             marginTop: inverted ? 6 : 0, marginBottom: inverted ? 0 : 2,
           }}
         >
@@ -112,7 +112,7 @@ function FolderTab({
           style={{
             fontSize: 9, fontWeight: 500, letterSpacing: "0.1em",
             textTransform: "uppercase",
-            color: inverted ? "hsl(240 1% 58%)" : "hsl(240 1% 58%)",
+            color: inverted ? "hsl(var(--muted-foreground))" : "hsl(var(--muted-foreground))",
             marginTop: 2,
           }}
         >
@@ -188,7 +188,7 @@ function ReviewCards({
             className={`rv-card rv-card-${idx} absolute`}
             style={{
               width: 210, borderRadius: 20,
-              background: "#ffffff", border: "1px solid hsl(240 1% 83%)",
+              background: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
               boxShadow: "0 6px 24px rgba(0,0,0,0.16)",
               zIndex: idx === 1 ? 4 : 3,
               willChange: "transform, opacity",
@@ -203,20 +203,20 @@ function ReviewCards({
                   key={i}
                   style={{
                     width: 12, height: 12,
-                    fill: "var(--accent)",
-                    color: "var(--accent)",
+                    fill: "hsl(var(--foreground) / 0.7)",
+                    color: "hsl(var(--foreground) / 0.7)",
                   }}
                 />
               ))}
             </div>
-            <p style={{ fontSize: 12, lineHeight: 1.65, color: "hsl(240 1% 38%)", marginBottom: 13, letterSpacing: "0.01em" }}>
+            <p style={{ fontSize: 12, lineHeight: 1.65, color: "hsl(var(--foreground) / 0.75)", marginBottom: 13, letterSpacing: "0.01em" }}>
               &ldquo;{review.text}&rdquo;
             </p>
             <div>
-              <span style={{ display: "block", fontSize: 12, fontWeight: 700, color: "#121212", marginBottom: 2 }}>
+              <span style={{ display: "block", fontSize: 12, fontWeight: 700, color: "hsl(var(--foreground))", marginBottom: 2 }}>
                 {review.name}
               </span>
-              <span style={{ fontSize: 11, color: "hsl(240 1% 52%)" }}>
+              <span style={{ fontSize: 11, color: "hsl(var(--muted-foreground))" }}>
                 {review.role}, {review.company}
               </span>
             </div>
@@ -265,9 +265,9 @@ function DarkFloatInput({ label, value, onChange, placeholder, error }: {
           placeholder={lifted ? (placeholder ?? "") : ""}
           className="w-full h-12 rounded-xl px-3.5 pt-4 pb-1 text-sm outline-none transition-colors placeholder:opacity-40"
           style={{
-            background: "hsl(0 0% 97%)",
-            border: `1px solid ${error ? "hsl(0 72% 40%)" : focused ? "hsl(0 0% 68%)" : "hsl(0 0% 86%)"}`,
-            color: "#121212", fontFamily: "inherit",
+            background: "hsl(var(--secondary))",
+            border: `1px solid ${error ? "hsl(0 72% 55%)" : focused ? "hsl(var(--muted-foreground))" : "hsl(var(--border))"}`,
+            color: "hsl(var(--foreground))", fontFamily: "inherit",
           }}
         />
         <label
@@ -277,7 +277,7 @@ function DarkFloatInput({ label, value, onChange, placeholder, error }: {
             top: lifted ? 5 : 14,
             letterSpacing: lifted ? "0.12em" : "0",
             textTransform: lifted ? "uppercase" : "none",
-            color: error ? "hsl(0 72% 52%)" : "hsl(0 0% 45%)",
+            color: error ? "hsl(0 72% 52%)" : "hsl(var(--muted-foreground))",
           }}
         >
           {label}
@@ -313,9 +313,9 @@ function DarkFloatTextarea({ label, value, onChange, placeholder, error, maxLeng
           rows={3}
           className="w-full rounded-xl px-3.5 pt-6 pb-6 text-sm outline-none transition-colors resize-none placeholder:opacity-40"
           style={{
-            background: "hsl(0 0% 97%)",
-            border: `1px solid ${error ? "hsl(0 72% 40%)" : focused ? "hsl(0 0% 68%)" : "hsl(0 0% 86%)"}`,
-            color: "#121212", fontFamily: "inherit",
+            background: "hsl(var(--secondary))",
+            border: `1px solid ${error ? "hsl(0 72% 55%)" : focused ? "hsl(var(--muted-foreground))" : "hsl(var(--border))"}`,
+            color: "hsl(var(--foreground))", fontFamily: "inherit",
           }}
         />
         <label
@@ -325,7 +325,7 @@ function DarkFloatTextarea({ label, value, onChange, placeholder, error, maxLeng
             top: lifted ? 5 : 14,
             letterSpacing: lifted ? "0.12em" : "0",
             textTransform: lifted ? "uppercase" : "none",
-            color: error ? "hsl(0 72% 52%)" : "hsl(0 0% 45%)",
+            color: error ? "hsl(0 72% 52%)" : "hsl(var(--muted-foreground))",
           }}
         >
           {label}
@@ -333,7 +333,7 @@ function DarkFloatTextarea({ label, value, onChange, placeholder, error, maxLeng
         {maxLength && (
           <span
             className="absolute bottom-2.5 right-3 text-[9px]"
-            style={{ color: value.length > maxLength * 0.9 ? "hsl(0 72% 52%)" : "hsl(0 0% 60%)" }}
+            style={{ color: value.length > maxLength * 0.9 ? "hsl(0 72% 52%)" : "hsl(var(--muted-foreground))" }}
           >
             {value.length}/{maxLength}
           </span>
@@ -379,7 +379,7 @@ function InvertedSubmitButton({ status }: { status: FormStatus }) {
       {/* Accent-coloured background */}
       <span
         className="pointer-events-none absolute inset-0 rounded-xl"
-        style={{ background: "var(--accent)" }}
+        style={{ background: "hsl(var(--foreground))" }}
       />
       <motion.span
         className="pointer-events-none absolute inset-0"
@@ -387,7 +387,7 @@ function InvertedSubmitButton({ status }: { status: FormStatus }) {
         initial={{ x: "-100%" }} animate={{ x: hovered ? "100%" : "-100%" }}
         transition={{ duration: 0.42, ease: "easeOut" }}
       />
-      <span className="relative z-10 text-[#121212] font-bold">{label}</span>
+      <span className="relative z-10 text-background font-bold">{label}</span>
     </motion.button>
   );
 }
@@ -673,8 +673,8 @@ function HangingSubmitCard({ onDone }: { onDone: () => void }) {
             top:   cardY,
             width: cardW,
             borderRadius: 20,
-            background: "#ffffff",
-            border: "1px solid hsl(240 1% 83%)",
+            background: "hsl(var(--card))",
+            border: "1px solid hsl(var(--border))",
             boxShadow: "0 24px 80px rgba(0,0,0,0.10), 0 8px 24px rgba(0,0,0,0.06)",
             padding: "20px 22px 22px",
             transformOrigin: `${cardW / 2}px 0px`,
@@ -691,24 +691,24 @@ function HangingSubmitCard({ onDone }: { onDone: () => void }) {
             position: "absolute", top: -14, left: "50%",
             transform: "translateX(-50%)",
             width: 28, height: 18,
-            background: "hsl(0 0% 82%)",
+            background: "hsl(var(--border))",
             borderRadius: "6px 6px 0 0",
-            border: "1px solid hsl(0 0% 72%)",
+            border: "1px solid hsl(var(--muted-foreground) / 0.5)",
             borderBottom: "none",
           }} />
           <div style={{
             position: "absolute", top: -7, left: "50%",
             transform: "translateX(-50%)",
             width: 9, height: 9,
-            background: "hsl(0 0% 70%)",
+            background: "hsl(var(--muted-foreground) / 0.6)",
             borderRadius: "50%",
-            border: "1px solid hsl(0 0% 58%)",
+            border: "1px solid hsl(var(--muted-foreground))",
             boxShadow: "inset 0 1px 3px rgba(0,0,0,0.15)",
           }} />
 
           {/* Drag handle */}
           <div className="mb-3 flex justify-center">
-            <div style={{ width: 32, height: 3, borderRadius: 2, background: "hsl(0 0% 82%)" }} />
+            <div style={{ width: 32, height: 3, borderRadius: 2, background: "hsl(var(--border))" }} />
           </div>
 
           <AnimatePresence mode="wait">
@@ -727,27 +727,27 @@ function HangingSubmitCard({ onDone }: { onDone: () => void }) {
                   transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.1 }}
                   style={{
                     width: 52, height: 52, borderRadius: "50%",
-                    background: "var(--accent)",
+                    background: "hsl(var(--foreground))",
                     display: "flex", alignItems: "center", justifyContent: "center",
                   }}
                 >
                   <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-                    <path d="M4 11.5l5 5 9-9" stroke="#121212" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M4 11.5l5 5 9-9" style={{ stroke: "hsl(var(--background))" }} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </motion.div>
                 <div>
-                  <h3 style={{ fontSize: 17, fontWeight: 700, color: "#121212", marginBottom: 6 }}>Thank you!</h3>
-                  <p style={{ fontSize: 11, lineHeight: 1.6, color: "hsl(0 0% 42%)" }}>
+                  <h3 style={{ fontSize: 17, fontWeight: 700, color: "hsl(var(--foreground))", marginBottom: 6 }}>Thank you!</h3>
+                  <p style={{ fontSize: 11, lineHeight: 1.6, color: "hsl(var(--muted-foreground))" }}>
                     Your review is pending approval.<br />We appreciate your time.
                   </p>
                 </div>
                 <button
                   onClick={onDone}
                   style={{
-                    marginTop: 4, borderRadius: 12, border: "1px solid hsl(0 0% 80%)",
+                    marginTop: 4, borderRadius: 12, border: "1px solid hsl(var(--border))",
                     padding: "8px 20px", fontSize: 10, fontWeight: 600,
                     letterSpacing: "0.12em", textTransform: "uppercase",
-                    color: "hsl(0 0% 40%)", background: "transparent", cursor: "pointer",
+                    color: "hsl(var(--muted-foreground))", background: "transparent", cursor: "pointer",
                   }}
                 >
                   Close ↑
@@ -765,11 +765,11 @@ function HangingSubmitCard({ onDone }: { onDone: () => void }) {
                   <span style={{
                     display: "block", fontSize: 9, fontWeight: 600,
                     letterSpacing: "0.2em", textTransform: "uppercase",
-                    color: "hsl(0 0% 44%)", marginBottom: 4,
+                    color: "hsl(var(--muted-foreground))", marginBottom: 4,
                   }}>
                     Share your experience
                   </span>
-                  <h3 style={{ fontSize: 17, fontWeight: 700, color: "#121212" }}>
+                  <h3 style={{ fontSize: 17, fontWeight: 700, color: "hsl(var(--foreground))" }}>
                     Leave a review.
                   </h3>
                 </div>
@@ -781,13 +781,13 @@ function HangingSubmitCard({ onDone }: { onDone: () => void }) {
                     style={{
                       display: "flex", height: 46, alignItems: "center",
                       justifyContent: "space-between", borderRadius: 12,
-                      border: `1px solid ${errors.rating ? "rgba(220,38,38,0.5)" : "hsl(0 0% 86%)"}`,
-                      background: "hsl(0 0% 97%)", padding: "0 14px",
+                      border: `1px solid ${errors.rating ? "rgba(220,38,38,0.5)" : "hsl(var(--border))"}`,
+                      background: "hsl(var(--secondary))", padding: "0 14px",
                     }}
                   >
                     <span style={{
                       fontSize: 11, fontWeight: 500,
-                      color: errors.rating ? "hsl(0 72% 62%)" : "hsl(0 0% 42%)",
+                      color: errors.rating ? "hsl(0 72% 62%)" : "hsl(var(--muted-foreground))",
                     }}>
                       {form.rating > 0 ? "Rating" : "Your rating *"}
                     </span>
@@ -807,10 +807,10 @@ function HangingSubmitCard({ onDone }: { onDone: () => void }) {
                             <Star
                               style={{
                                 width: 15, height: 15,
-                                fill:  active ? "var(--accent)" : "none",
-                                color: active ? "var(--accent)" : "color-mix(in srgb, var(--accent) 30%, transparent)",
+                                fill:  active ? "hsl(var(--foreground) / 0.8)" : "none",
+                                color: active ? "hsl(var(--foreground) / 0.8)" : "hsl(var(--foreground) / 0.3)",
                                 filter: active
-                                  ? "drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 60%, transparent))"
+                                  ? "drop-shadow(0 0 5px hsl(var(--foreground) / 0.4))"
                                   : "none",
                                 transition: "all 0.15s ease",
                               }}
@@ -848,8 +848,8 @@ function HangingSubmitCard({ onDone }: { onDone: () => void }) {
                   {serverError && (
                     <p style={{
                       borderRadius: 12, padding: "10px 14px", fontSize: 11,
-                      background: "hsl(0 72% 96%)", color: "hsl(0 72% 40%)",
-                      border: "1px solid hsl(0 72% 85%)",
+                      background: "hsl(0 72% 50% / 0.12)", color: "hsl(0 72% 62%)",
+                      border: "1px solid hsl(0 72% 50% / 0.3)",
                     }}>
                       {serverError}
                     </p>
@@ -859,7 +859,7 @@ function HangingSubmitCard({ onDone }: { onDone: () => void }) {
 
                   <p style={{
                     textAlign: "center", fontSize: 9, textTransform: "uppercase",
-                    letterSpacing: "0.12em", color: "hsl(0 0% 58%)",
+                    letterSpacing: "0.12em", color: "hsl(var(--muted-foreground))",
                   }}>
                     Reviews are moderated before publishing.
                   </p>
