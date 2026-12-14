@@ -403,7 +403,7 @@ function DetailCardContent({ layer, project }: { layer: string; project: Project
       {layer === "description" && (
         <div className="flex min-h-0 flex-1 flex-col gap-4 px-7 py-6">
           <span className={eyebrow}>About</span>
-          <p className="flex-1 overflow-y-auto text-[15px] leading-relaxed text-foreground/90">{project.description}</p>
+          <p className="min-h-0 flex-1 touch-pan-y overflow-y-auto text-[15px] leading-relaxed text-foreground/90">{project.description}</p>
         </div>
       )}
 
