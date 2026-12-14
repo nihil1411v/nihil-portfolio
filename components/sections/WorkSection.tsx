@@ -244,6 +244,43 @@ function BounceCards({
   );
 }
 
+// ─── Preview image ───────────────────────────────────────────────────────────
+
+// Shows the fallback instead of a broken-image icon when the saved address fails.
+function PreviewImage({
+  src,
+  alt,
+  className,
+  fallback,
+}: {
+  src?: string;
+  alt: string;
+  className: string;
+  fallback: React.ReactNode;
+}) {
+  const [failed, setFailed] = useState(false);
+  const ref = useRef<HTMLImageElement>(null);
+
+  // the image may have failed before React was ready to hear the error event
+  useEffect(() => {
+    const img = ref.current;
+    if (img?.complete && img.naturalWidth === 0) setFailed(true);
+  }, []);
+
+  if (!src || failed) return <>{fallback}</>;
+  return (
+    <img
+      ref={ref}
+      src={src}
+      alt={alt}
+      draggable={false}
+      decoding="async"
+      onError={() => setFailed(true)}
+      className={className}
+    />
+  );
+}
+
 // ─── Phone project list ──────────────────────────────────────────────────────
 
 // Phones get a swipeable row with native scrolling: every photo and name stays visible.
@@ -264,17 +301,12 @@ function MobileProjects({
           className="flex w-[78vw] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card text-left"
         >
           <span className="flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-secondary">
-            {project.imagePreview ? (
-              <img
-                src={project.imagePreview}
-                alt={`${project.name} preview`}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover object-top"
-              />
-            ) : (
-              <span className="text-5xl font-bold text-muted-foreground">{project.name.charAt(0)}</span>
-            )}
+            <PreviewImage
+              src={project.imagePreview}
+              alt={`${project.name} preview`}
+              className="h-full w-full object-cover object-top"
+              fallback={<span className="text-5xl font-bold text-muted-foreground">{project.name.charAt(0)}</span>}
+            />
           </span>
           <span className="flex items-center gap-3 p-4">
             {project.logoUrl && (
@@ -380,16 +412,12 @@ function DetailCardContent({ layer, project }: { layer: string; project: Project
               siteUrl ? "cursor-pointer" : ""
             }`}
           >
-            {project.imagePreview ? (
-              <img
-                src={project.imagePreview}
-                alt={`${project.name} preview`}
-                draggable={false}
-                className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03] sm:object-cover sm:object-top"
-              />
-            ) : (
-              <span className="text-xs font-medium text-muted-foreground">No preview image</span>
-            )}
+            <PreviewImage
+              src={project.imagePreview}
+              alt={`${project.name} preview`}
+              className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03] sm:object-cover sm:object-top"
+              fallback={<span className="text-xs font-medium text-muted-foreground">No preview image</span>}
+            />
             {siteUrl && (
               <span className="absolute bottom-3 right-3 rounded-full bg-foreground px-3.5 py-1.5 text-[11px] font-semibold text-background shadow-lg transition-transform duration-300 group-hover:-translate-y-0.5">
                 Visit site ↗

@@ -36,11 +36,11 @@ export default function Navbar() {
         scrolled ? "shadow-sm" : ""
       } bg-background/80 backdrop-blur-md`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
         <a
           href="#"
           aria-label="Back to top"
-          className="flex items-center gap-3 text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-70"
+          className="flex shrink-0 items-center gap-2 whitespace-nowrap sm:gap-3 text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-70"
         >
           <img
             src="/icon-192.png"
@@ -51,8 +51,8 @@ export default function Navbar() {
           />
           Nihil P
         </a>
-        <div className="flex items-center gap-5 sm:gap-8">
-        <ul className="flex items-center gap-5 sm:gap-8 list-none m-0 p-0" role="list">
+        <div className="flex items-center gap-4 sm:gap-8">
+        <ul className="flex items-center gap-4 sm:gap-8 list-none m-0 p-0" role="list">
           {NAV_LINKS.map(({ label, href }) => (
             <li key={label}>
               <a
