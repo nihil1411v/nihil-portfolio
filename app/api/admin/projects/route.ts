@@ -84,7 +84,10 @@ function parseFields(fd: FormData) {
 
 // ─── Rate limit helper ────────────────────────────────────────────────────────
 
-function rateCheck(req: NextRequest, headers: Record<string, string>) {
+function rateCheck(
+  req: NextRequest,
+  headers: Record<string, string>
+): NextResponse<{ success: false; error: string }> | null {
   const ip = getClientIp(req);
   const { allowed, retryAfter } = checkRateLimit(ip);
   if (!allowed) return NextResponse.json(

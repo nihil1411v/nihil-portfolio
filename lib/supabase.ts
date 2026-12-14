@@ -9,7 +9,7 @@
  * client-side code — the service role key must stay server-only.
  */
 
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anonKey     = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -31,10 +31,10 @@ export const supabasePublic = createClient(supabaseUrl, anonKey, {
 // (e.g. preview deployments). The error is thrown only when an admin route
 // actually calls getSupabaseAdmin(), leaving all public routes unaffected.
 
-let _admin: ReturnType<typeof createClient> | null = null;
+let _admin: SupabaseClient | null = null;
 
 /** Admin client — bypasses RLS. Use ONLY in /app/api/admin/* route handlers. */
-export function getSupabaseAdmin(): ReturnType<typeof createClient> {
+export function getSupabaseAdmin(): SupabaseClient {
   if (_admin) return _admin;
 
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -56,7 +56,7 @@ export function getSupabaseAdmin(): ReturnType<typeof createClient> {
  * A Proxy so the error surfaces at call-time, not import-time.
  */
 export const supabaseAdmin = new Proxy(
-  {} as ReturnType<typeof createClient>,
+  {} as SupabaseClient,
   {
     get(_target, prop) {
       return (getSupabaseAdmin() as never)[prop as never];

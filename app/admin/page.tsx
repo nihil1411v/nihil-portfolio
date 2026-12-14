@@ -353,8 +353,7 @@ function ProjectsTab({ token }: { token: string }) {
     const links = newProject.links
       .split(",")
       .map((l) => l.trim())
-      .filter(Boolean)
-      .map((l, i) => ({ label: `Link ${i + 1}`, url: l }));
+      .filter(Boolean);
 
     await adminCreateProject(token, {
       name: newProject.name,
