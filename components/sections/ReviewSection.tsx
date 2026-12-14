@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { gsap } from "gsap";
 import { Star } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { Review } from "@/types/project";
 import { placeholderReviews } from "@/data/placeholder";
 
@@ -130,13 +131,16 @@ function ReviewCards({
   reviews: Review[]; onNext: () => void; page: number; totalPages: number;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     if (!containerRef.current) return;
     const q = gsap.utils.selector(containerRef);
     reviews.forEach((_, i) => {
+      // Phones: cards are stacked, so no fan offsets
+      const pos = isMobile ? { rotation: 0, x: 0, y: 0 } : FAN[i];
       gsap.set(q(`.rv-card-${i}`), {
-        rotation: FAN[i].rotation, x: FAN[i].x, y: FAN[i].y, scale: 0, opacity: 0,
+        ...pos, scale: 0, opacity: 0,
       });
     });
     const ctx = gsap.context(() => {
@@ -146,10 +150,10 @@ function ReviewCards({
       });
     }, containerRef);
     return () => ctx.revert();
-  }, [page]);
+  }, [page, isMobile]);
 
   const handleMouseEnter = (hovIdx: number) => {
-    if (!containerRef.current) return;
+    if (isMobile || !containerRef.current) return;
     const q = gsap.utils.selector(containerRef);
     reviews.forEach((_, i) => {
       const el = q(`.rv-card-${i}`);
@@ -162,7 +166,7 @@ function ReviewCards({
   };
 
   const handleMouseLeave = () => {
-    if (!containerRef.current) return;
+    if (isMobile || !containerRef.current) return;
     const q = gsap.utils.selector(containerRef);
     reviews.forEach((_, i) => {
       const el = q(`.rv-card-${i}`);
@@ -179,15 +183,15 @@ function ReviewCards({
     <div className="flex flex-col items-center gap-0">
       <div
         ref={containerRef}
-        className="relative flex items-center justify-center"
-        style={{ width: "min(540px, 100vw - 32px)", height: 300 }}
+        className="relative flex flex-col items-center justify-center gap-3 py-6 md:h-[300px] md:flex-row md:gap-0 md:py-0"
+        style={{ width: "min(540px, 100vw - 32px)" }}
       >
         {reviews.map((review, idx) => (
           <div
             key={`${review.id}-${page}`}
-            className={`rv-card rv-card-${idx} absolute`}
+            className={`rv-card rv-card-${idx} w-full max-w-[300px] md:absolute md:w-[210px]`}
             style={{
-              width: 210, borderRadius: 20,
+              borderRadius: 20,
               background: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
               boxShadow: "0 6px 24px rgba(0,0,0,0.16)",
               zIndex: idx === 1 ? 4 : 3,
