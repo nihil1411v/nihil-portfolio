@@ -33,7 +33,10 @@ const jsonLd = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)",  color: "#0f0f0f" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -74,15 +77,20 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    // ?v=2 busts the browser's aggressive favicon cache
+    icon: [
+      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/icon-192.png?v=2", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png?v=2", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico?v=2",
+    apple: [{ url: "/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" }],
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -92,6 +100,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className={inter.className}>
+        {/* Dark-mode ink filter: alpha = 1 - luminance, colour = near-white */}
+        <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }} focusable="false">
+          <defs>
+            <filter id="ink-art" colorInterpolationFilters="sRGB" x="0" y="0" width="100%" height="100%">
+              <feColorMatrix
+                type="matrix"
+                result="ink"
+                values="0 0 0 0 0.93
+                        0 0 0 0 0.93
+                        0 0 0 0 0.93
+                        -0.3333 -0.3333 -0.3333 0 1"
+              />
+              {/* keep only where the source image actually has pixels (avoids edge fringes) */}
+              <feComposite in="ink" in2="SourceAlpha" operator="in" />
+            </filter>
+          </defs>
+        </svg>
         <Providers>
           <CustomCursorLoader />
 
