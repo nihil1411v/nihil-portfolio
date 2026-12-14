@@ -1,0 +1,55 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+
+const NAV_LINKS = [
+  { label: "Work",    href: "#work"    },
+  { label: "About",   href: "#about"   },
+  { label: "Contact", href: "#contact" },
+] as const;
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <motion.nav
+      role="navigation"
+      aria-label="Main navigation"
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: 0.1 }}
+      className={`fixed left-0 right-0 top-0 z-50 transition-shadow duration-300 ${
+        scrolled ? "shadow-sm" : ""
+      } bg-background/80 backdrop-blur-md`}
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+        <a
+          href="#"
+          aria-label="Back to top"
+          className="text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-70"
+        >
+          Nihil P
+        </a>
+        <ul className="flex items-center gap-8 list-none m-0 p-0" role="list">
+          {NAV_LINKS.map(({ label, href }) => (
+            <li key={label}>
+              <a
+                href={href}
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </motion.nav>
+  );
+}

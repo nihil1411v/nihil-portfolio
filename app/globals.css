@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 7.1%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7.1%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7.1%;
+
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 7.1%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 240 1% 55.7%;
+
+    --accent: 240 1% 78%;
+    --accent-foreground: 0 0% 7.1%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 1% 85%;
+    --input: 240 1% 85%;
+    --ring: 0 0% 0%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* Hide system cursor on fine-pointer (mouse) devices — custom cursor takes over */
+  @media (pointer: fine) {
+    *, *::before, *::after {
+      cursor: none !important;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    /* Prevent layout shift from scrollbar appearing */
+    overflow-x: hidden;
+    /* Improve text rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    @apply text-foreground tracking-tight;
+  }
+
+  /* Better focus styles for accessibility */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2;
+  }
+
+  /* Smooth mobile scrolling */
+  @media (max-width: 768px) {
+    html {
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Metallic/chrome text effect — use with Bebas Neue */
+  .text-metallic {
+    font-family: 'Bebas Neue', sans-serif;
+    background: linear-gradient(180deg, #d4d4d4 0%, #ffffff 40%, #8a8a8a 60%, #c0c0c0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Distressed/grunge text effect — use with Rye */
+  .text-grunge {
+    font-family: 'Rye', serif;
+    color: #d0ccc4;
+    text-shadow: 2px 2px 0px #1a1a1a;
+  }
+
+  /* Performance utility — applied by JS, removed on unmount */
+  .will-change-transform {
+    will-change: transform;
+  }
+}
+
+/* ─── Custom Cursor CSS states ───────────────────────────────────── */
+/* Use data-state attribute swaps instead of inline style writes per-event */
+
+.custom-cursor[data-state="hover"] {
+  width: 32px !important;
+  height: 32px !important;
+  background-color: rgba(0, 0, 0, 0.06) !important;
+  border-color: rgba(0, 0, 0, 0.85) !important;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+.custom-cursor[data-state="project"] {
+  width: 80px !important;
+  height: 80px !important;
+  background-color: rgba(0, 0, 0, 0.05) !important;
+  border-color: rgba(0, 0, 0, 0.85) !important;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.15) !important;
+}
