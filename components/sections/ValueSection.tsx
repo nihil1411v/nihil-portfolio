@@ -59,7 +59,7 @@ const ValueSection = () => {
         style={{ width: "28%", top: "-50px", height: "100%" }}
       >
         <motion.img
-          src="/f299e850a18f1836d885a16f7ece261f.jpg"
+          src="/art/bolt.webp"
           alt=""
           className="h-full w-full object-contain object-center"
           style={{ y: imageY, opacity: 0.25 }}
@@ -72,7 +72,7 @@ const ValueSection = () => {
         style={{ width: "28%", top: "30%", height: "110%" }}
       >
         <motion.img
-          src="/27bc219200c847c70504ec1273183674.jpg"
+          src="/art/cross.webp"
           alt=""
           className="h-full w-full object-contain object-center"
           style={{ y: imageY }}

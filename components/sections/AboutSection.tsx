@@ -46,7 +46,7 @@ const AboutSection = () => {
         style={{ transition: "transform 0.1s linear" }}
       >
         <img
-          src="/plant.jpg"
+          src="/art/plant.webp"
           alt=""
           className="w-full object-contain object-bottom"
           style={{

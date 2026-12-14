@@ -182,17 +182,11 @@
 }
 
 /* ─── Dark mode ──────────────────────────────────────────────────── */
-/* Line-art images are drawn on white; the #ink-art filter (see layout.tsx)
-   turns white into transparent and the ink into light strokes. */
-.dark img[src*="crow.jpg"],
-.dark img[src*="branch.jpg"],
-.dark img[src*="plant.jpg"],
-.dark img[src*="download.png"],
-.dark img[src*="figure.png"],
-.dark img[src*="f299e850a18f1836d885a16f7ece261f.jpg"],
-.dark img[src*="27bc219200c847c70504ec1273183674.jpg"],
+/* The artwork is black ink on a transparent background; inverting it is cheap
+   for the GPU, unlike the SVG filter used before. */
+.dark img[src*="/art/"],
 .dark #contact canvas {
-  filter: url(#ink-art);
+  filter: invert(0.93);
 }
 
 .dark .custom-cursor {

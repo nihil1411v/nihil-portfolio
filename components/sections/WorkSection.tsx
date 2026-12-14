@@ -244,6 +244,55 @@ function BounceCards({
   );
 }
 
+// ─── Phone project list ──────────────────────────────────────────────────────
+
+// Phones get a swipeable row with native scrolling: every photo and name stays visible.
+function MobileProjects({
+  projects,
+  onSelect,
+}: {
+  projects: Project[];
+  onSelect: (id: string) => void;
+}) {
+  return (
+    <div className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none]">
+      {projects.map((project) => (
+        <button
+          key={project.id}
+          type="button"
+          onClick={() => onSelect(project.id)}
+          className="flex w-[78vw] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card text-left"
+        >
+          <span className="flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-secondary">
+            {project.imagePreview ? (
+              <img
+                src={project.imagePreview}
+                alt={`${project.name} preview`}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-top"
+              />
+            ) : (
+              <span className="text-5xl font-bold text-muted-foreground">{project.name.charAt(0)}</span>
+            )}
+          </span>
+          <span className="flex items-center gap-3 p-4">
+            {project.logoUrl && (
+              <img src={project.logoUrl} alt="" loading="lazy" className="h-10 w-10 shrink-0 rounded-lg object-cover" />
+            )}
+            <span className="min-w-0">
+              <span className="block truncate text-base font-semibold text-foreground">{project.name}</span>
+              <span className="block truncate text-xs text-muted-foreground">
+                {project.role} · {project.year}
+              </span>
+            </span>
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 // Pick the project's website: prefer a link that looks like a live site over a repo link
@@ -276,7 +325,7 @@ function DetailCardContent({ layer, project }: { layer: string; project: Project
   return (
     <div
       className="flex h-full w-full select-none flex-col overflow-hidden rounded-3xl border border-border bg-card text-card-foreground"
-      style={{ boxShadow: "0 24px 50px -16px rgba(0,0,0,0.28), 0 2px 6px rgba(0,0,0,0.06)" }}
+      style={{ boxShadow: "0 8px 20px -10px rgba(0,0,0,0.28)" }}
     >
       <div style={accentStrip} />
 
@@ -336,7 +385,7 @@ function DetailCardContent({ layer, project }: { layer: string; project: Project
                 src={project.imagePreview}
                 alt={`${project.name} preview`}
                 draggable={false}
-                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03] sm:object-cover sm:object-top"
               />
             ) : (
               <span className="text-xs font-medium text-muted-foreground">No preview image</span>
@@ -431,7 +480,7 @@ function StackCard({
       }}
       onDragEnd={(_e, info: PanInfo) => {
         setTimeout(() => (dragged.current = false), 60);
-        if (Math.abs(info.offset.x) > 90 || Math.abs(info.velocity.x) > 500) onSendToBack();
+        if (Math.abs(info.offset.x) > 60 || Math.abs(info.velocity.x) > 300) onSendToBack();
       }}
       // a swipe must never count as a click on a link / the preview inside the card
       onClickCapture={(e) => {
@@ -449,7 +498,7 @@ function StackCard({
           scale: 1 - depth * 0.05,
           rotate: depth === 0 ? 0 : (depth % 2 ? 1 : -1) * (1.2 + depth * 0.4),
         }}
-        transition={{ type: "spring", stiffness: 260, damping: 26 }}
+        transition={{ type: "spring", stiffness: 420, damping: 34 }}
         style={{ transformOrigin: "50% 100%" }}
       >
         {children}
@@ -478,7 +527,7 @@ function StackDetail({ project, onClose }: { project: Project; onClose: () => vo
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.35 }}
+      transition={{ duration: 0.18 }}
       className="mx-auto max-w-md"
     >
       <button
@@ -542,11 +591,11 @@ const WorkSection = ({ projects = placeholderProjects, isLoading = false }: Work
     <section ref={sectionRef} id="work" className="relative px-6 py-32 overflow-hidden">
       {/* Decorative right-side image with parallax */}
       <div
-        className="pointer-events-none absolute right-0 top-0 h-full select-none z-0"
+        className="pointer-events-none absolute right-0 top-0 z-0 hidden h-full select-none sm:block"
         style={{ width: "13%" }}
       >
         <motion.img
-          src="/download.png"
+          src="/art/chart.webp"
           alt=""
           className="h-full w-full object-cover object-center"
           style={{ y: imageY }}
@@ -555,11 +604,11 @@ const WorkSection = ({ projects = placeholderProjects, isLoading = false }: Work
 
       {/* Decorative bottom-left figure with parallax */}
       <div
-        className="pointer-events-none absolute bottom-0 left-0 select-none z-0"
+        className="pointer-events-none absolute bottom-0 left-0 z-0 hidden select-none sm:block"
         style={{ width: "19%", maxWidth: 260 }}
       >
         <motion.img
-          src="/figure.png"
+          src="/art/figure.webp"
           alt=""
           className="w-full object-contain object-bottom"
           style={{ y: imageY }}
@@ -585,7 +634,7 @@ const WorkSection = ({ projects = placeholderProjects, isLoading = false }: Work
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.35 }}
+              transition={{ duration: 0.18 }}
             >
               {isLoading ? (
                 /* Skeleton — prevents layout shift during SSR revalidate */
@@ -603,10 +652,14 @@ const WorkSection = ({ projects = placeholderProjects, isLoading = false }: Work
                   ))}
                 </div>
               ) : (
-                <BounceCards
-                  projects={projects}
-                  onSelect={(id) => setSelectedId(id)}
-                />
+                <>
+                  <div className="sm:hidden">
+                    <MobileProjects projects={projects} onSelect={setSelectedId} />
+                  </div>
+                  <div className="hidden sm:block">
+                    <BounceCards projects={projects} onSelect={setSelectedId} />
+                  </div>
+                </>
               )}
             </motion.div>
           )}

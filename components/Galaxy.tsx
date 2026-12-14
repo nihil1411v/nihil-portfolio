@@ -93,11 +93,6 @@ export default function Galaxy() {
     // Keep scrollRef in sync
     const onScroll = () => {
       scrollTargetRef.current = window.scrollY;
-      if (isMobile) {
-        // Lerp manually for mobile since there's no rAF loop
-        scrollRef.current += (scrollTargetRef.current - scrollRef.current) * 0.3;
-        drawStatic();
-      }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
 

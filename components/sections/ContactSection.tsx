@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, useId, type FormEvent, type ChangeEvent, type MouseEvent } from "react";
+import { useState, useRef, useEffect, useCallback, useId, type FormEvent, type ChangeEvent, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { motion, useScroll } from "framer-motion";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -591,77 +591,74 @@ const ContactSection = () => {
   const [status, setStatus] = useState<FormStatus>("idle");
 
   // ── Scroll-scrubbed frame sequence ─────────────────────────────────────────
-  const TOTAL_FRAMES = 151;
+  const TOTAL_FRAMES = 76;
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const framesRef = useRef<HTMLImageElement[]>([]);
-  const lastIndexRef = useRef<number>(-1);
+  const wantedRef = useRef(0); // frame the current scroll position asks for
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"], // full journey through viewport
   });
 
-  // Preload frames only when the section enters the viewport — avoids
-  // firing 151 requests on page load and competing with above-the-fold assets.
-  useEffect(() => {
-    let observer: IntersectionObserver | null = null;
-    let loaded = false;
-
-    const startPreload = () => {
-      if (loaded) return;
-      loaded = true;
-      const images: HTMLImageElement[] = new Array(TOTAL_FRAMES);
-
-      for (let i = 0; i < TOTAL_FRAMES; i++) {
-        const img = new window.Image();
-        const num = String(i + 1).padStart(5, "0");
-        img.src = `/frameclock/frame_${num}.png`;
-        img.onload = () => {
-          if (i === 0 && canvasRef.current) drawFrame(img, canvasRef.current);
-        };
-        images[i] = img;
-      }
-      framesRef.current = images;
-    };
-
-    if ("IntersectionObserver" in window && sectionRef.current) {
-      observer = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) startPreload(); },
-        { rootMargin: "200px" } // start 200px before it comes into view
+  // Draw the wanted frame, or the closest one that has already downloaded
+  const draw = useCallback(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    const want = wantedRef.current;
+    for (let d = 0; d < TOTAL_FRAMES; d++) {
+      const img = [framesRef.current[want - d], framesRef.current[want + d]].find(
+        (f) => f?.complete && f.naturalWidth
       );
-      observer.observe(sectionRef.current);
-    } else {
-      // Fallback: just preload immediately
-      startPreload();
+      if (!img) continue;
+      // resizing a canvas reallocates it, so only do it once
+      if (canvas.width !== img.naturalWidth) canvas.width = img.naturalWidth;
+      if (canvas.height !== img.naturalHeight) canvas.height = img.naturalHeight;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0);
+      return;
     }
-
-    return () => observer?.disconnect();
   }, []);
 
-  // Draw a single image onto the canvas, preserving aspect ratio
-  const drawFrame = (img: HTMLImageElement, canvas: HTMLCanvasElement) => {
-    if (!img.complete || !img.naturalWidth) return;
-    canvas.width = img.naturalWidth;
-    canvas.height = img.naturalHeight;
-    const ctx = canvas.getContext("2d");
-    ctx?.drawImage(img, 0, 0);
-  };
+  // Turn the gears over the middle part of the scroll, so they move about twice as fast
+  const showProgress = useCallback(
+    (v: number) => {
+      const p = Math.min(1, Math.max(0, (v - 0.1) / 0.5));
+      wantedRef.current = Math.round(p * (TOTAL_FRAMES - 1));
+      draw();
+    },
+    [draw]
+  );
 
-  // Drive canvas frame from scrollYProgress
+  // Download frames only on wide screens (the canvas is hidden below that)
+  // and only when the section is getting close.
   useEffect(() => {
-    return scrollYProgress.on("change", (v) => {
-      const index = Math.min(
-        TOTAL_FRAMES - 1,
-        Math.max(0, Math.round(v * (TOTAL_FRAMES - 1)))
-      );
-      if (index === lastIndexRef.current) return; // skip if same frame
-      lastIndexRef.current = index;
-      const canvas = canvasRef.current;
-      const img = framesRef.current[index];
-      if (canvas && img) drawFrame(img, canvas);
-    });
-  }, [scrollYProgress]);
+    const section = sectionRef.current;
+    if (!section || !window.matchMedia("(min-width: 1024px)").matches) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        for (let i = 0; i < TOTAL_FRAMES; i++) {
+          const img = new window.Image();
+          img.onload = draw;
+          img.src = `/clock/${String(i).padStart(3, "0")}.webp`;
+          framesRef.current[i] = img;
+        }
+      },
+      { rootMargin: "800px" }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [draw]);
+
+  useEffect(() => {
+    showProgress(scrollYProgress.get());
+    return scrollYProgress.on("change", showProgress);
+  }, [scrollYProgress, showProgress]);
   const [form, setForm] = useState({
     name: "",
     phone: "",

@@ -3,7 +3,6 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Providers from "@/app/providers";
 import CustomCursorLoader from "@/components/CustomCursorLoader";
-import Galaxy from "@/components/Galaxy";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -100,32 +99,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className={inter.className}>
-        {/* Dark-mode ink filter: alpha = 1 - luminance, colour = near-white */}
-        <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }} focusable="false">
-          <defs>
-            <filter id="ink-art" colorInterpolationFilters="sRGB" x="0" y="0" width="100%" height="100%">
-              <feColorMatrix
-                type="matrix"
-                result="ink"
-                values="0 0 0 0 0.93
-                        0 0 0 0 0.93
-                        0 0 0 0 0.93
-                        -0.3333 -0.3333 -0.3333 0 1"
-              />
-              {/* keep only where the source image actually has pixels (avoids edge fringes) */}
-              <feComposite in="ink" in2="SourceAlpha" operator="in" />
-            </filter>
-          </defs>
-        </svg>
         <Providers>
           <CustomCursorLoader />
 
-          <div style={{ position: "relative" }}>
-            <Galaxy />
-            <div style={{ position: "relative", zIndex: 1 }}>
-              {children}
-            </div>
-          </div>
+          {children}
         </Providers>
       </body>
     </html>

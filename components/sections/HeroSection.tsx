@@ -118,6 +118,7 @@ export default function HeroSection() {
     };
     window.addEventListener("mousemove", onMouseMove, { passive: true });
 
+    let onScreen = true;
     const animate = () => {
       letterRefs.current.forEach((el, i) => {
         if (!el) return;
@@ -176,13 +177,24 @@ export default function HeroSection() {
         el.style.opacity   = String(cOpacity);
       });
 
-      animFrameRef.current = requestAnimationFrame(animate);
+      animFrameRef.current = onScreen ? requestAnimationFrame(animate) : null;
     };
 
     animFrameRef.current = requestAnimationFrame(animate);
 
+    // Stop animating the letters once the hero has scrolled out of view
+    const visibility = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (onScreen && animFrameRef.current === null) {
+        animFrameRef.current = requestAnimationFrame(animate);
+      }
+    });
+    const hero = letterRefs.current[0]?.closest("section");
+    if (hero) visibility.observe(hero);
+
     return () => {
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+      visibility.disconnect();
       window.removeEventListener("mousemove",  onMouseMove);
       window.removeEventListener("resize", cacheLetterCenters);
       letterRefs.current.forEach((el) => {
@@ -259,7 +271,7 @@ export default function HeroSection() {
           style={fadeUp(0.5)}
         >
           <img
-            src="/crow.jpg"
+            src="/art/crow.webp"
             alt=""
             width={600}
             height={600}
@@ -275,7 +287,7 @@ export default function HeroSection() {
           style={fadeUp(0.4)}
         >
           <img
-            src="/branch.jpg"
+            src="/art/branch.webp"
             alt=""
             className="h-full w-full object-cover object-left"
             loading="lazy"

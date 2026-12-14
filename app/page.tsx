@@ -3,7 +3,8 @@ import { fetchProjectsServer, fetchReviewsServer } from "@/lib/server-api";
 import { placeholderProjects, placeholderReviews } from "@/data/placeholder";
 import PageSections from "@/components/PageSections";
 
-export const revalidate = 0;
+// Serve a cached page and refresh it in the background at most once a minute
+export const revalidate = 60;
 
 // Fetches data and renders when ready; until then the Suspense fallback shows.
 async function PageContent() {
